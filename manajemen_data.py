@@ -1,3 +1,4 @@
+from datetime import datetime
 
 def validasi_data(data, data_mahasiswa):
     kolom_wajib = [
@@ -21,6 +22,12 @@ def validasi_data(data, data_mahasiswa):
     for mahasiswa in data_mahasiswa:
         if mahasiswa["nim"] == data["nim"]:
             return False, "NIM sudah terdaftar."
+
+    # Memeriksa format tanggal lahir
+    try:
+        datetime.strptime(data["tanggal_lahir"], "%d-%m-%Y")
+    except ValueError:
+        return False, "Format tanggal lahir harus DD-MM-YYYY."
 
     # Memeriksa gender
     if data["gender"].upper() not in ["L", "P"]:
@@ -47,30 +54,31 @@ def validasi_data(data, data_mahasiswa):
 
 
 def tambah_data(data_mahasiswa):
-    print("\n=== MENU 1: TAMBAH DATA ===")
+    while True:
+        print("\n=== MENU 1: TAMBAH DATA ===")
 
-    data_baru = {
-        "nim": input("Masukkan NIM: ").strip(),
-        "nama": input("Masukkan Nama: ").strip(),
-        "alamat": input("Masukkan Alamat: ").strip(),
-        "tanggal_lahir": input("Masukkan Tanggal Lahir: ").strip(),
-        "gender": input("Masukkan Gender (L/P): ").strip().upper(),
-        "no_hp": input("Masukkan Nomor HP: ").strip(),
-        "golongan_darah": input("Masukkan Golongan Darah: ").strip().upper(),
-        "tinggi_badan": input("Masukkan Tinggi Badan: ").strip(),
-        "berat_badan": input("Masukkan Berat Badan: ").strip()
-    }
+        data_baru = {
+            "nim": input("Masukkan NIM: ").strip(),
+            "nama": input("Masukkan Nama: ").strip(),
+            "alamat": input("Masukkan Alamat: ").strip(),
+            "tanggal_lahir": input("Masukkan Tanggal Lahir: ").strip(),
+            "gender": input("Masukkan Gender (L/P): ").strip().upper(),
+            "no_hp": input("Masukkan Nomor HP: ").strip(),
+            "golongan_darah": input("Masukkan Golongan Darah: ").strip().upper(),
+            "tinggi_badan": input("Masukkan Tinggi Badan: ").strip(),
+            "berat_badan": input("Masukkan Berat Badan: ").strip()
+        }
+        valid, pesan = validasi_data(data_baru, data_mahasiswa)
 
-    valid, pesan = validasi_data(data_baru, data_mahasiswa)
+        if valid:
+            data_baru["tinggi_badan"] = int(data_baru["tinggi_badan"])
+            data_baru["berat_badan"] = int(data_baru["berat_badan"])
 
-    if valid:
-        data_baru["tinggi_badan"] = int(data_baru["tinggi_badan"])
-        data_baru["berat_badan"] = int(data_baru["berat_badan"])
-
-        data_mahasiswa.append(data_baru)
-        print("Data mahasiswa berhasil ditambahkan!")
-    else:
-        print("Gagal menambahkan data:", pesan)
+            data_mahasiswa.append(data_baru)
+            print("Data mahasiswa berhasil ditambahkan!")
+            break
+        else:
+            print("Gagal menambahkan data:", pesan)
 
 
 
@@ -82,8 +90,22 @@ def hapus_data(data_mahasiswa):
 
     for mahasiswa in data_mahasiswa:
         if mahasiswa["nim"] == nim_dicari:
-            data_mahasiswa.remove(mahasiswa)
-            print("Data mahasiswa berhasil dihapus!")
+            print("\nData mahasiswa ditemukan!")
+            print("NIM  :", mahasiswa["nim"])
+            print("Nama :", mahasiswa["nama"])
+
+            konfirmasi = input(
+                "Apakah Anda yakin ingin menghapus data ini? (y/n): "
+            ).strip().lower()
+
+            if konfirmasi == "y":
+                data_mahasiswa.remove(mahasiswa)
+                print("Data mahasiswa berhasil dihapus!")
+            elif konfirmasi == "n":
+                print("Penghapusan data dibatalkan.")
+            else:
+                print("Pilihan tidak valid. Penghapusan dibatalkan.")
+
             return
 
     print("Data mahasiswa dengan NIM tersebut tidak ditemukan.")
@@ -99,7 +121,12 @@ def edit_data(data_mahasiswa):
     for mahasiswa in data_mahasiswa:
         if mahasiswa["nim"] == nim_dicari:
             print("\nData mahasiswa ditemukan!")
-            print("Kosongkan input jika tidak ingin mengubah data.")
+            print("\n=== DATA LAMA ===")
+
+            for kolom, nilai in mahasiswa.items():
+                print(f"{kolom}: {nilai}")
+
+            print("\nKosongkan input jika tidak ingin mengubah data.")
 
             nama = input("Nama baru: ").strip()
             alamat = input("Alamat baru: ").strip()
@@ -109,6 +136,13 @@ def edit_data(data_mahasiswa):
             golongan_darah = input("Golongan darah baru: ").strip().upper()
             tinggi = input("Tinggi badan baru: ").strip()
             berat = input("Berat badan baru: ").strip()
+
+            if tanggal_lahir:
+                try:
+                    datetime.strptime(tanggal_lahir, "%d-%m-%Y")
+                except ValueError:
+                    print("Format tanggal lahir harus DD-MM-YYYY.")
+                    return
 
             if gender and gender not in ["L", "P"]:
                 print("Gender tidak valid. Gunakan L atau P.")
