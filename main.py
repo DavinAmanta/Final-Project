@@ -19,7 +19,7 @@ data_mahasiswa = [
         "nim": "M002",
         "nama": "Budi",
         "alamat": "Yogyakarta",
-        "tanggal_lahir": "15-05-2005",
+        "tanggal_lahir": "02-01-2005",
         "gender": "L",
         "no_hp": "081234560001",
         "golongan_darah": "A",
