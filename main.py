@@ -66,19 +66,22 @@ def menu_manajemen_data():
 
         else:
             print("\nPilihan tidak valid! Silakan coba lagi.")
+    
+def kembali_ke_menu():
+    input("\nTekan ENTER untuk kembali ke Menu Utama...")
 
 def menu_utama():
     while True:
         print("\n========================================")
         print("   APLIKASI MANAJEMEN DATA MAHASISWA")
         print("========================================")
-        print("\n1. Manajemen Data")
+        print("1. Manajemen Data")
         print("2. Cari Data")
         print("3. Tampil Semua Data")
         print("4. Rekomendasi Donor Darah")
         print("5. Siapa Akan Ulang Tahun?")
         print("6. Exit")
-        print("\n========================================")
+        print("========================================")
 
         pilihan = input("Pilihan menu: ")
 
@@ -86,16 +89,23 @@ def menu_utama():
             menu_manajemen_data()
 
         elif pilihan == "2":
-            cari_mahasiswa(nim=input("Masukkan NIM mahasiswa yang ingin dicari: "), data_mahasiswa=data_mahasiswa)
+            cari_mahasiswa(
+                nim=input("Masukkan NIM mahasiswa yang ingin dicari: "),
+                data_mahasiswa=data_mahasiswa
+            )
+            kembali_ke_menu()
 
         elif pilihan == "3":
             tampil_semua_data(data_mahasiswa)
+            kembali_ke_menu()
 
         elif pilihan == "4":
             menu_donor_darah(data_mahasiswa)
+            kembali_ke_menu()
 
         elif pilihan == "5":
             ulang_tahun_mendatang(data_mahasiswa)
+            kembali_ke_menu()
 
         elif pilihan == "6":
             print("\nTerima kasih telah menggunakan aplikasi")
@@ -105,6 +115,7 @@ def menu_utama():
 
         else:
             print("\nPilihan tidak valid! Silakan pilih kembali.")
+
 
 if __name__ == "__main__":
     menu_utama()
